@@ -1,0 +1,10 @@
+/* Custom styles for your shopping page */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* Light Slate 50 */
+    color: #1e293b; /* Slate 900 */
+}
+
+/* Add any other custom CSS here if needed,
+   but Tailwind handles most of the styling. */

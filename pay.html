@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade to Premium - RUBIX.pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" sizes="64x64" href="favicon.png">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712; /* Gray 950 */
+            color: #d1d5db; /* Gray 300 */
+        }
+        .pay-button-google {
+            background-color: #4285F4;
+            color: white;
+        }
+        .pay-button-google:hover {
+            background-color: #357ae8;
+        }
+        /* Style for the confirmation modal */
+        #confirmation-modal.hidden {
+            display: none;
+        }
+        #confirmation-modal .modal-content {
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        #confirmation-modal.active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen bg-gray-950 text-gray-300">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 shadow-lg py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="main.html" class="text-2xl font-bold text-teal-400 rounded-md p-2 hover:bg-gray-800 transition duration-300">
+                RUBIX.pro
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="main.html" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                <a href="cubes.html" class="text-gray-300 hover:text-white transition duration-300">Store</a>
+                <a href="timer.html" class="text-gray-300 hover:text-white transition duration-300">Timer</a>
+                <a href="techniques.html" class="text-gray-300 hover:text-white transition duration-300">Techniques</a>
+                <a href="about.html" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="pay.html" class="text-gray-300 hover:text-white transition duration-300">UPGRADE</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2 mt-2 rounded-lg shadow-inner mx-4">
+            <a href="main.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Home</a>
+            <a href="cubes.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Store</a>
+            <a href="timer.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Timer</a>
+            <a href="techniques.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Techniques</a>
+            <a href="about.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">About</a>
+            <a href="pay.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">UPGRADE</a>
+        </div>
+    </header>
+
+    <main class="py-12 px-4 flex-grow">
+        <div class="container mx-auto max-w-lg">
+            <h1 class="text-4xl font-bold text-center mb-4 text-gray-100">Upgrade to Premium</h1>
+            <p class="text-center text-gray-400 max-w-xl mx-auto mb-10">
+                Unlock exclusive features like advanced solvers and ad-free content with a single payment.
+            </p>
+
+            <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 text-center text-gray-100">Subscription Details</h2>
+                <div class="flex justify-between items-center text-xl font-medium mb-4 pb-4 border-b border-gray-700 text-gray-200">
+                    <span>Premium Features Access</span>
+                    <span>$9.99/mo</span>
+                </div>
+                <div class="flex justify-between items-center text-xl font-bold mb-6 text-gray-100">
+                    <span>Total</span>
+                    <span>$9.99</span>
+                </div>
+
+                <!-- Google Pay Section -->
+                <div class="mb-8">
+                    <button id="google-pay-btn" class="w-full flex items-center justify-center space-x-2 py-3 px-6 rounded-full shadow-lg transition duration-300 pay-button-google">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.996 11.232c-.932-.016-1.84-.213-2.67-.58-.83-.367-1.57-1.025-2.14-1.884l-1.464 2.54c.783 1.34 1.83 2.378 3.09 3.084 1.25.706 2.628 1.053 4.07 1.041 1.442-.012 2.822-.36 4.07-1.066 1.25-1.47 2.29-3.235 3.09-5.184l-2.618-1.516c-.466 1.03-1.085 1.954-1.835 2.766-.75.812-1.59 1.488-2.52 1.996zM12.004 0c-.868-.004-1.73.078-2.58.26-.85.18-1.68.45-2.48.814-.8.364-1.57.82-2.31 1.37-1.89 1.43-3.24 3.49-3.9 5.86l2.614 1.516c.552-1.22 1.37-2.28 2.45-3.08 1.07-2.38 2.38-4.32 3.86-5.74 1.49-1.42 3.1-2.41 4.8-2.97 1.7-.56 3.46-.72 5.21-.498l-1.53-2.65c-1.12-.47-2.29-.68-3.46-.62-1.17.06-2.32.26-3.41.602zM12.004 12.09c-.868-.004-1.73.078-2.58.26-.85.18-1.68.45-2.48.814-.8.364-1.57.82-2.31 1.37-1.89 1.43-3.24 3.49-3.9 5.86l2.614 1.516c.552-1.22 1.37-2.28 2.45-3.08 1.07-2.38 2.38-4.32 3.86-5.74 1.49-1.42 3.1-2.41 4.8-2.97 1.7-.56 3.46-.72 5.21-.498l-1.53-2.65c-1.12-.47-2.29-.68-3.46-.62-1.17.06-2.32.26-3.41.602z"/>
+                        </svg>
+                        <span class="font-bold text-lg">Pay with Google Pay</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between mb-8">
+                    <div class="h-px bg-gray-700 flex-grow"></div>
+                    <span class="text-gray-500 font-medium text-sm px-4">OR</span>
+                    <div class="h-px bg-gray-700 flex-grow"></div>
+                </div>
+
+                <!-- Credit Card Section -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-medium text-center mb-4 text-gray-100">Pay with Credit Card</h3>
+                    <div>
+                        <label for="card-number" class="block text-sm font-medium text-gray-400">Card Number</label>
+                        <input type="text" id="card-number" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-900 text-gray-200 shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500" placeholder="0000 0000 0000 0000">
+                    </div>
+                    <div>
+                        <label for="card-name" class="block text-sm font-medium text-gray-400">Name on Card</label>
+                        <input type="text" id="card-name" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-900 text-gray-200 shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500" placeholder="John Doe">
+                    </div>
+                    <div class="flex space-x-4">
+                        <div class="flex-1">
+                            <label for="card-expiry" class="block text-sm font-medium text-gray-400">Expiration Date</label>
+                            <input type="text" id="card-expiry" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-900 text-gray-200 shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500" placeholder="MM/YY">
+                        </div>
+                        <div class="flex-1">
+                            <label for="card-cvc" class="block text-sm font-medium text-gray-400">CVC</label>
+                            <input type="text" id="card-cvc" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-900 text-gray-200 shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500" placeholder="123">
+                        </div>
+                    </div>
+                    <button id="credit-card-btn" class="w-full bg-purple-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-purple-700 transition duration-300 mt-6">
+                        Pay Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-gray-950 bg-opacity-75 flex items-center justify-center z-50 hidden transition-opacity duration-300">
+        <div class="modal-content bg-gray-800 p-8 rounded-lg shadow-2xl max-w-sm mx-4 text-center">
+            <svg class="w-16 h-16 mx-auto text-green-400 mb-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <h2 class="text-2xl font-bold text-gray-100 mb-2">Subscription Activated!</h2>
+            <p class="text-gray-400 mb-6">You now have access to all premium features.</p>
+            <button id="close-modal-btn" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-full hover:bg-purple-700 transition duration-300">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-950 text-gray-400 py-10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 RUBIX.pro. All rights reserved.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-2 sm:space-y-0 sm:space-x-6">
+                <a href="privacy_policy.html" class="hover:text-white transition duration-300">Privacy Policy</a>
+                <a href="terms_of_services.html" class="hover:text-white transition duration-300">Terms of Service</a>
+            </div>
+            <div class="mt-6 text-sm">
+                <a href="https://www.instagram.com/ved_pandey5854/" class="text-gray-500 hover:text-white mx-2">Instagram</a>
+                <p class="mb-4">Gmail : vedpandey570@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const googlePayBtn = document.getElementById('google-pay-btn');
+        const creditCardBtn = document.getElementById('credit-card-btn');
+        const modal = document.getElementById('confirmation-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function showConfirmationModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10); // Small delay to trigger the transition
+        }
+
+        function hideConfirmationModal() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Wait for transition to complete
+        }
+
+        googlePayBtn.addEventListener('click', () => {
+            showConfirmationModal();
+        });
+
+        creditCardBtn.addEventListener('click', () => {
+            // In a real application, you would validate the form data here.
+            showConfirmationModal();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            hideConfirmationModal();
+        });
+    </script>
+</body>
+</html>

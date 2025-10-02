@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUBIX.pro Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" sizes="64x64" href="favicon.png">
+</head>
+<body class="antialiased flex flex-col min-h-screen bg-gray-950 text-gray-200">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 shadow-lg py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="main.html" class="text-2xl font-bold text-teal-400 rounded-md p-2 hover:bg-gray-800 transition duration-300">
+                RUBIX.pro
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="main.html" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                <a href="cubes.html" class="text-gray-300 hover:text-white transition duration-300">Store</a>
+                <a href="timer.html" class="text-gray-300 hover:text-white transition duration-300">Timer</a>
+                <a href="techniques.html" class="text-gray-300 hover:text-white transition duration-300">Techniques</a>
+                <a href="about.html" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="pay.html" class="text-gray-300 hover:text-white transition duration-300">UPGRADE</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2 mt-2 rounded-lg shadow-inner mx-4">
+            <a href="main.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Home</a>
+            <a href="cubes.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Store</a>
+            <a href="timer.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Timer</a>
+            <a href="techniques.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Techniques</a>
+            <a href="about.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">About</a>
+            <a href="pay.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">UPGRADE</a>
+        </div>
+    </header>
+
+    <main class="flex-1 py-20">
+        <section class="container mx-auto px-4">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-teal-400 text-center mb-12">Our Products</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+                <!-- Cube Products (various sizes and types) -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/17ae2itzGQ4VYmQ-QI8hQAqIX6OudqBSl_500x.jpg?v=1700808691" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFD700/000000?text=3x3+Cube';" alt="Standard 3x3 Speedcube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Standard 3x3 Cube</h3>
+                        <p class="text-gray-400 mb-4">Classic and essential for all cubers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹399</span>
+                            <span class="text-sm text-gray-500 line-through">₹699</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/44355558Jmc_500x.jpg?v=1747646194" onerror="this.onerror=null;this.src='https://placehold.co/400x300/ADD8E6/000000?text=4x4+Cube';" alt="Advanced 4x4 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Advanced 4x4 Cube</h3>
+                        <p class="text-gray-400 mb-4">Challenge yourself with larger puzzles.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹999</span>
+                            <span class=" text-gray-500 line-through">₹1199</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 ">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/12806001_500x.png?v=1700808994" onerror="this.onerror=null;this.src='https://placehold.co/400x300/9370DB/000000?text=Pyraminx+Cube';" alt="Pyraminx Puzzle" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Pyraminx Puzzle</h3>
+                        <p class="text-gray-400 mb-4 ">A unique tetrahedron-shaped challenge.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹599</span>
+                            <span class="text-sm text-gray-500 line-through">₹899</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1020200_6_1_500x.jpg?v=1701854635" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFC0CB/000000?text=2x2+Cube';" alt="Compact 2x2 Speedcube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Compact 2x2 Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Pocket-friendly and quick to solve.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹229</span>
+                            <span class="text-sm text-gray-500 line-through">₹299</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1050600_2_500x.jpg?v=1674539744" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FF5733/000000?text=5x5+Cube';" alt="Professional 5x5 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Professional 5x5 Cube</h3>
+                        <p class="text-gray-400 mb-4">For the serious cuber looking for a challenge.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1299</span>
+                            <span class="text-sm text-gray-500 line-through">₹1599</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1290600_2_500x.jpg?v=1700546101" onerror="this.onerror=null;this.src='https://placehold.co/400x300/6A5ACD/000000?text=Megaminx';" alt="Megaminx Puzzle" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Megaminx Puzzle</h3>
+                        <p class="text-gray-400 mb-4 ">A dodecahedron-shaped puzzle for experts.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1149</span>
+                            <span class="text-sm text-gray-500 line-through">₹1299</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1130070_5_500x.png?v=1695799576" onerror="this.onerror=null;this.src='https://placehold.co/400x300/A0522D/000000?text=Skewb';" alt="Skewb Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Skewb Cube</h3>
+                        <p class="text-gray-400 mb-4">A fascinating rotational puzzle. And experience the new.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹819</span>
+                            <span class="text-sm text-gray-500 line-through">₹949</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1G07BMrmyQe9JUEv25yVszA_aEASzfvUc_500x.jpg?v=1695799499" onerror="this.onerror=null;this.src='https://placehold.co/400x300/DDA0DD/000000?text=Square-1';" alt="Square-1 Puzzle" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Square-1 Puzzle</h3>
+                        <p class="text-gray-400 mb-4 ">Shape-shifting puzzle for advanced cubers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹549</span>
+                            <span class="text-sm text-gray-500 line-through">₹699</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1ETTxIz6hDu_V7JRb0DmhU9ISEtgqyCpU_500x.jpg?v=1746609247" onerror="this.onerror=null;this.src='https://placehold.co/400x300/F4A460/000000?text=Mirror+Cube';" alt="Mirror Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Mirror Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Solve by shape, not color! Eperience the shape-shifter.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹279</span>
+                            <span class="text-sm text-gray-500 line-through">₹399</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/507549545A2_500x.png?v=1751711569" onerror="this.onerror=null;this.src='https://placehold.co/400x300/8B4513/000000?text=Ghost+Cube';" alt="Ghost Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Ghost Cube</h3>
+                        <p class="text-gray-400 mb-4 ">A unique and challenging shape-mod.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1499</span>
+                            <span class="text-sm text-gray-500 line-through">₹1799</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Accessories -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1kg9bHxTcwTi6Y2v0qaPOLSlkU_V_Ab91_500x.jpg?v=1700809214" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FF6347/000000?text=Speed+Timer';" alt="Speedcubing Timer" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Speedcubing Timer</h3>
+                        <p class="text-gray-400 mb-4">Accurate timing for competitive solves.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1299</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1380210_02_500x.jpg?v=1733813603" onerror="this.onerror=null;this.src='https://placehold.co/400x300/C0C0C0/000000?text=Cubing+Mat';" alt="Speedcubing Mat" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Speedcubing Mat</h3>
+                        <p class="text-gray-400 mb-4 ">Protect your cubes and desk. And do Cubing on it.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹399</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/CLB0027_500x.jpg?v=1614409753" onerror="this.onerror=null;this.src='https://placehold.co/400x300/87CEEB/000000?text=Cube+Lube';" alt="Cube Lubricant" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Premium Cube Lubricant</h3>
+                        <p class="text-gray-400 mb-4 ">Enhance speed and smoothness.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹899</span>
+                            <span class="text-sm text-gray-500 line-through">₹1399</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/2_b739e9f6-3f42-4a45-92f0-e5842cb4e117_500x.png?v=1692445606" onerror="this.onerror=null;this.src='https://placehold.co/400x300/F0E68C/000000?text=Cube+Stand';" alt="Cube Display Stand" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Cube Stand (5-pack)</h3>
+                        <p class="text-gray-400 mb-4 ">Showcase your collection with pride.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹199</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/CLB0241_07_98878975-6ce1-496a-b7cc-18ea8cc25352_500x.png?v=1738844509" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFDAB9/000000?text=Cube+Bag';" alt="Cube Carry Bag" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Cube Carry Bag (Travel)</h3>
+                        <p class="text-gray-400 mb-4 ">Protect your cubes on the go. And also feel the quality.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹199</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1_15c870b7-60c0-402f-9b64-426eed478a85_500x.png?v=1700809469" onerror="this.onerror=null;this.src='https://placehold.co/400x300/808080/FFFFFF?text=Puzzle+Set';" alt="Beginner Puzzle Set" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Cube Set (3-in-1)</h3>
+                        <p class="text-gray-400 mb-4 ">Start your cubing journey with essentials.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹599</span>
+                            <span class="text-sm text-gray-500 line-through">₹699</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1hlVmwytqDeL1GEfm06TY70tll0PnJegD_500x.jpg?v=1659183839" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FF0000/FFFFFF?text=6x6+Cube';" alt="6x6 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Ultimate 6x6 Cube</h3>
+                        <p class="text-gray-400 mb-4 ">The ultimate challenge for master cubers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1799</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/948332408FY_500x.jpg?v=1754392270" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFA500/000000?text=7x7+Cube';" alt="7x7 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Grandmaster 7x7 Cube</h3>
+                        <p class="text-gray-400 mb-4 ">The pinnacle of cubing challenges.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1699</span>
+                            <span class="text-sm text-gray-500 line-through">₹1899</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1960100_4_500x.jpg?v=1671606733" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFFF00/000000?text=Cube+Keychain';" alt="Cube Keychain" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Mini Cube Keychain</h3>
+                        <p class="text-gray-400 mb-4 ">Carry your passion everywhere.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹249</span>
+                            <span class="text-sm text-gray-500 line-through">₹379</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1030651_500x.png?v=1731060280" onerror="this.onerror=null;this.src='https://placehold.co/400x300/00FFFF/000000?text=Magnetic+3x3';" alt="Magnetic 3x3 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Magnetic 3x3 Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Enhanced stability and Smooth Turning.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹779</span>
+                            <span class="text-sm text-gray-500 line-through">₹1089</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/61rK-7w-WgL._AC_SL1500_500x.jpg?v=1730268964" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FF00FF/000000?text=Smart+Cube';" alt="Smart Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Smart Bluetooth Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Connects to app for tracking & learning.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹5499</span>
+                            <span class="text-sm text-gray-500 line-through">₹5999</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/cubebaglistingimage1_500x.jpg?v=1737975644" onerror="this.onerror=null;this.src='https://placehold.co/400x300/800080/FFFFFF?text=Cube+Bag+Pro';" alt="Cube Bag Pro" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Professional Cube Bag</h3>
+                        <p class="text-gray-400 mb-4">Multi-compartment storage for cubers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹999</span>
+                            <span class="text-sm text-gray-500 line-through">₹1499</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/4_3f1be11f-0045-426b-af31-3b9a9b75ceb9_500x.png?v=1716268388" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FF7F50/000000?text=Speed+Solving+Kit';" alt="Speed Solving Kit" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Speed Solving Kit</h3>
+                        <p class="text-gray-400 mb-4 ">Cube, mat, timer, and lube bundle.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹999</span>
+                            <span class="text-sm text-gray-500 line-through">₹1199</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/39_8428473a-a209-4c7f-ac58-6ac9f62cf6f2_500x.png?v=1734073816" onerror="this.onerror=null;this.src='https://placehold.co/400x300/6B8E23/000000?text=Gan+3x3';" alt="Gan 3x3 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">GAN 356 M 3x3</h3>
+                        <p class="text-gray-400 mb-4 ">Top-tier speedcube for competitive cubers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1849</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1030461_8_500x.jpg?v=1700913982" onerror="this.onerror=null;this.src='https://placehold.co/400x300/B0C4DE/000000?text=Moyu+3x3';" alt="Moyu 3x3 Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">MoYu WeiLong M 3x3</h3>
+                        <p class="text-gray-400 mb-4 ">Another top choice for speedsolvers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1399</span>
+                            <span class="text-sm text-gray-500 line-through">₹2299</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/03_2_b53ed670-a0c3-46c6-b5fb-29bbaeafe781_500x.jpg?v=1648289228" onerror="this.onerror=null;this.src='https://placehold.co/400x300/98FB98/000000?text=Yuxin+Little+Magic';" alt="Yuxin Little Magic" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Yuxin Little Magic 3x3</h3>
+                        <p class="text-gray-400 mb-4 ">Excellent budget-friendly speedcube.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹749</span>
+                            <span class="text-sm text-gray-500 line-through">₹999</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/CLB0304_500x.png?v=1696509114" onerror="this.onerror=null;this.src='https://placehold.co/400x300/40E0D0/000000?text=Speed+Cube+Puzzle+Set';" alt="Speed Cube Puzzle Set" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Speed Cube Puzzle Set (6-pack)</h3>
+                        <p class="text-gray-400 mb-4 ">Variety pack for all skill levels.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1899</span>
+                            <span class="text-sm text-gray-500 line-through">₹2504</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1030322_7_500x.jpg?v=1656931558" onerror="this.onerror=null;this.src='https://placehold.co/400x300/8A2BE2/FFFFFF?text=Carbon+Fiber+Cube';" alt="Carbon Fiber Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Carbon Fiber 3x3 Rubix's Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Sleek look with durable texture.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹279</span>
+                            <span class="text-sm text-gray-500 line-through">₹349</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/13Hh_0dU2hsQ-jzKGIZ5T3oPKQAU4rt_g_500x.jpg?v=1695799478" onerror="this.onerror=null;this.src='https://placehold.co/400x300/CD5C5C/FFFFFF?text=Skewb+Pro';" alt="Skewb Pro" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Professional Skewb</h3>
+                        <p class="text-gray-400 mb-4 ">Magnetic version for competitive solves. Experience it.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹859</span>
+                            <span class="text-sm text-gray-500 line-through">₹1199</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1290600_2_500x.jpg?v=1700546101" onerror="this.onerror=null;this.src='https://placehold.co/400x300/20B2AA/FFFFFF?text=Megaminx+Pro';" alt="Megaminx Pro" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Magnetic Megaminx</h3>
+                        <p class="text-gray-400 mb-4 ">Enhanced stability for complex solves. The magnets makes it fast and smooth.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1149</span>
+                            <span class="text-sm text-gray-500 line-through">₹1249</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/2_0542d06a-4345-4b45-9d68-97f57cbea12a_500x.png?v=1715596196" onerror="this.onerror=null;this.src='https://placehold.co/400x300/D2B48C/FFFFFF?text=Axis+Cube';" alt="Axis Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Axis, Fisher and Windmill Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Shape-mod that changes axis during turns.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹999</span>
+                            <span class="text-sm text-gray-500 line-through">₹1499</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/2_39c93715-4951-4290-9d14-0e0cf7928df8_500x.png?v=1736764698" onerror="this.onerror=null;this.src='https://placehold.co/400x300/98FB98/000000?text=Ivy+Cube';" alt="Ivy Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Ivy Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Simple yet intriguing puzzle. Experience the new designed and fun cube.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹499</span>
+                            <span class="text-sm text-gray-500 line-through">₹649</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/2_468f2cde-c4a9-4547-af0a-39dec02c04ab_500x.png?v=1701514637" onerror="this.onerror=null;this.src='https://placehold.co/400x300/F5DEB3/000000?text=Gear+Cube';" alt="Gear Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Gear Cube</h3>
+                        <p class="text-gray-400 mb-4 ">Unique gearing mechanism for smooth turns.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹499</span>
+                            <span class="text-sm text-gray-500 line-through">₹699</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1350100_1_500x.png?v=1695800912" onerror="this.onerror=null;this.src='https://placehold.co/400x300/E6E6FA/000000?text=Rubiks+Tower';" alt="Rubiks Tower" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Rubik's Tower (2x2x3)</h3>
+                        <p class="text-gray-400 mb-4 ">A classic cuboid puzzle for varied challanges.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹399</span>
+                            <span class="text-sm text-gray-500 line-through">₹499</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/lefun-2x3x3-magic-cube-stickerless-double-layer-color-1_500x.jpg?v=1597253467" onerror="this.onerror=null;this.src='https://placehold.co/400x300/F08080/000000?text=Rubiks+Domino';" alt="Rubiks Domino" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Rubik's Domino (2x3x3)</h3>
+                        <p class="text-gray-400 mb-4 ">Another cuboid for varied challenges.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹249</span>
+                            <span class="text-sm text-gray-500 line-through">₹399</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1630300_2_500x.png?v=1695801191" onerror="this.onerror=null;this.src='https://placehold.co/400x300/8FBC8F/000000?text=Floppy+Cube';" alt="Floppy Cube" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Cylindrical Cube</h3>
+                        <p class="text-gray-400 mb-4 ">A simple yet satisfying puzzle and a Shape-Shifter.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹399</span>
+                            <span class="text-sm text-gray-500 line-through">₹499</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1t7aRu9htvayoZGWPw0oHxqPOwBxu2kV1_500x.jpg?v=1656926893" onerror="this.onerror=null;this.src='https://placehold.co/400x300/40E0D0/000000?text=Gan+Air+SM';" alt="Gan Air SM" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">GAN Air SM 2x2</h3>
+                        <p class="text-gray-400 mb-4 ">Lightweight, smooth, and fast for pros.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹2999</span>
+                            <span class="text-sm text-gray-500 line-through">₹3399</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/products/1A7pzmfPckFXtnHOJLoub4LUfy0eqEGIk_500x.jpg?v=1657085338" onerror="this.onerror=null;this.src='https://placehold.co/400x300/2F4F4F/FFFFFF?text=DianSheng+Galaxy';" alt="DianSheng Galaxy" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">DianSheng Galaxy 8x8</h3>
+                        <p class="text-gray-400 mb-4 ">Large cube for extreme challenges.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹6999</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/CLB0127_01_500x.jpg?v=1735109483" onerror="this.onerror=null;this.src='https://placehold.co/400x300/7FFFD4/000000?text=Timer+Mat+Bundle';" alt="Timer Mat Bundle" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Timer & Mat Combo</h3>
+                        <p class="text-gray-400 mb-4 ">Essential accessories for speedcubers.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹1499</span>
+                            <span class="text-sm text-gray-500 line-through">₹1699</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/CLB0309_500x.png?v=1713332956" onerror="this.onerror=null;this.src='https://placehold.co/400x300/F0F8FF/000000?text=Magic+Cube+Set';" alt="Magic Cube Set" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Magic Cube Set</h3>
+                        <p class="text-gray-400 mb-4 ">Explore diverse puzzle types. A budget-friendly set.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">₹2099</span>
+                            <span class="text-sm text-gray-500 line-through">₹3199</span>
+                        </div>
+                        <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 text-sm">Buy Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-400 py-10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 RUBIX.pro. All rights reserved.</p>
+            <p class="mb-4">&copy; Special Credits Cubelelo.com .</p>
+            <div class="flex justify-center space-x-6">
+                <a href="privacy_policy.html" class="hover:text-white transition duration-300">Privacy Policy</a>
+            </div>
+            <div class="mt-6 text-sm">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="https://www.instagram.com/ved_pandey5854/" class="text-gray-400 hover:text-white mx-2">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white mx-2">
+                    <p class="mb-4">Gmail : vedpandey570@gmail.com</p>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

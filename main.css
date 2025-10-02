@@ -1,0 +1,55 @@
+/* Custom styles for your homepage */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* Light Slate 50 */
+    color: #1e293b; /* Slate 900 */
+}
+
+/* Add any other custom CSS here if needed,
+   but Tailwind handles most of the styling. */
+
+/* Styling for the cookie consent banner */
+#cookie-consent-banner.hidden {
+    opacity: 0;
+    pointer-events: none; /* Disables interaction when hidden */
+}
+
+#cookie-consent-banner > div { /* The inner content box */
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+#cookie-consent-banner:not(.hidden) > div {
+    opacity: 1;
+    transform: scale(1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 1s ease-out;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Styling for the cookie consent banner */
+
+#cookie-consent-banner.hidden {
+    opacity: 0;
+    pointer-events: none; /* Disables interaction when hidden */
+}

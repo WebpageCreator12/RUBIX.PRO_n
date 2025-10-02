@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer & Scrambler - RUBIX.pro</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" sizes="64x64" href="favicon.png">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom style for the KBD tag */
+        kbd {
+            background-color: #333;
+            border-radius: 6px;
+            border: 1px solid #444;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, .2), 0 2px 0 0 rgba(255, 255, 255, .7) inset;
+            color: #eee;
+            display: inline-block;
+            font-family: monospace;
+            font-size: 0.85em;
+            font-weight: 700;
+            line-height: 1;
+            padding: 4px 8px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+        /* Optional: Improve table readability on smaller screens */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            tr {
+                border: 1px solid #333;
+                margin-bottom: 0.5rem;
+                border-radius: 0.5rem;
+                overflow: hidden; /* For rounded corners */
+            }
+            td {
+                border: none;
+                border-bottom: 1px solid #333;
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+            }
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 1rem;
+                font-weight: bold;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen bg-gray-950 text-gray-200">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 shadow-lg py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="main.html" class="text-2xl font-bold text-teal-400 rounded-md p-2 hover:bg-gray-800 transition duration-300">
+                RUBIX.pro
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="main.html" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                <a href="cubes.html" class="text-gray-300 hover:text-white transition duration-300">Store</a>
+                <a href="timer.html" class="text-gray-300 hover:text-white transition duration-300">Timer</a>
+                <a href="techniques.html" class="text-gray-300 hover:text-white transition duration-300">Techniques</a>
+                <a href="about.html" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="pay.html" class="text-gray-300 hover:text-white transition duration-300">UPGRADE</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2 mt-2 rounded-lg shadow-inner mx-4">
+            <a href="main.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Home</a>
+            <a href="cubes.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Store</a>
+            <a href="timer.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Timer</a>
+            <a href="techniques.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Techniques</a>
+            <a href="about.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">About</a>
+            <a href="pay.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">UPGRADE</a>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="flex-grow">
+        <div class="container mx-auto px-4 py-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-teal-400 mb-4">
+                Speedcubing Timer
+            </h1>
+            <p class="text-lg text-gray-300 mb-8">
+                Press <kbd class="bg-gray-700 text-gray-200">Spacebar</kbd> to start the timer. Press Again to stop.
+            </p>
+
+            <!-- Scramble Display -->
+            <div class="bg-gray-800 p-6 rounded-lg shadow-xl mb-8 max-w-xl mx-auto">
+                <p id="scramble-display" class="text-2xl md:text-3xl font-mono text-white break-words">
+                    R U R' U' R' F R2 U' R' U' R U' R' F'
+                </p>
+                <div class="flex justify-center items-center mt-4 space-x-4">
+                    <select id="cube-type" class="bg-gray-700 text-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <option value="3x3">3x3</option>
+                        <option value="2x2">2x2</option>
+                        <option value="4x4">4x4</option>
+                        <option value="Pyraminx">Pyraminx</option>
+                    </select>
+                    <button id="generate-scramble-btn" class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300 shadow-md">
+                        New Scramble
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="bg-gray-800 p-12 rounded-lg shadow-xl mb-8 max-w-2xl mx-auto">
+                <p id="timer-display" class="text-7xl md:text-8xl font-bold font-mono text-teal-400">
+                    00:00.00
+                </p>
+            </div>
+
+            <!-- Statistics & History -->
+            <div class="bg-gray-800 p-8 rounded-lg shadow-xl">
+                <h2 class="text-2xl font-bold text-white mb-6">Solve History & Stats</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left mb-6">
+                    <div>
+                        <p class="text-gray-400">Current Solve:</p>
+                        <p id="current-solve-time" class="text-lg font-bold text-teal-400">--:--.--</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400">Current Scramble:</p>
+                        <p id="current-solve-scramble" class="text-sm font-mono text-gray-300 break-words">-- scramble --</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400">Average of 5:</p>
+                        <p id="ao5-display" class="text-lg font-bold text-teal-400">--:--.--</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400">Average of 12:</p>
+                        <p id="ao12-display" class="text-lg font-bold text-teal-400">--:--.--</p>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="overflow-x-auto rounded-lg">
+                    <table class="w-full text-left bg-gray-700 text-gray-200 rounded-lg">
+                        <thead class="bg-gray-600">
+                            <tr>
+                                <th scope="col" class="py-3 px-4 rounded-tl-lg">#</th>
+                                <th scope="col" class="py-3 px-4">Time</th>
+                                <th scope="col" class="py-3 px-4">Scramble</th>
+                                <th scope="col" class="py-3 px-4 rounded-tr-lg">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solve-history-body">
+                            <!-- History items will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <button id="clear-history-btn" class="mt-6 bg-red-600 text-white font-bold py-2 px-4 rounded-full hover:bg-red-700 transition duration-300 shadow-md float-right">
+                    Clear History
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-400 py-10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 RUBIX.pro. All rights reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="privacy_policy.html" class="hover:text-white transition duration-300">Privacy Policy</a>
+            </div>
+            <div class="mt-6 text-sm">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="https://www.instagram.com/ved_pandey5854/" class="text-gray-400 hover:text-white mx-2">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white mx-2">
+                    <p class="mb-4">Gmail : vedpandey570@gmail.com</p>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Timer Logic -->
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Timer & Scrambler Logic ---
+
+        // DOM Elements
+        const timerDisplay = document.getElementById('timer-display');
+        const scrambleDisplay = document.getElementById('scramble-display');
+        const cubeTypeSelector = document.getElementById('cube-type');
+        const generateScrambleBtn = document.getElementById('generate-scramble-btn');
+        const ao5Display = document.getElementById('ao5-display');
+        const ao12Display = document.getElementById('ao12-display');
+        const currentSolveTimeDisplay = document.getElementById('current-solve-time');
+        const currentSolveScrambleDisplay = document.getElementById('current-solve-scramble');
+        const solveHistoryBody = document.getElementById('solve-history-body');
+        const clearHistoryBtn = document.getElementById('clear-history-btn');
+
+        // Timer Variables
+        let startTime;
+        let elapsedTime = 0;
+        let timerInterval;
+        let isTiming = false;
+        let spacebarHeld = false;
+
+        // Scramble Variables
+        const scrambleLengths = {
+            '2x2': 9,
+            '3x3': 20,
+            '4x4': 40,
+            'Pyraminx': 11
+        };
+        const moves = ['U', 'D', 'L', 'R', 'F', 'B'];
+        const modifiers = ['', "'", '2'];
+
+        // History
+        let sessionHistory = JSON.parse(localStorage.getItem('solveHistory')) || [];
+
+        // --- Core Functions ---
+
+        // Generate a random scramble
+        function generateScramble(cubeType) {
+            const length = scrambleLengths[cubeType];
+            let scramble = [];
+            let lastMove = '';
+            let lastAxis = '';
+            let currentAxis = '';
+
+            for (let i = 0; i < length; i++) {
+                let newMove;
+                let newAxis;
+                do {
+                    newMove = moves[Math.floor(Math.random() * moves.length)];
+                    newAxis = newMove.slice(-1);
+                } while (newMove === lastMove || newAxis === lastAxis || (newAxis === currentAxis && i > 0));
+
+                const newModifier = modifiers[Math.floor(Math.random() * modifiers.length)];
+                scramble.push(newMove + newModifier);
+
+                lastMove = newMove;
+                lastAxis = newAxis;
+                if (i > 0) currentAxis = newAxis;
+            }
+            return scramble.join(' ');
+        }
+
+        // Timer logic
+        function startTimer() {
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(() => {
+                elapsedTime = Date.now() - startTime;
+                updateTimerDisplay();
+            }, 10); // Update every 10ms for centiseconds
+            isTiming = true;
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            isTiming = false;
+            saveSolve();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(elapsedTime / 60000);
+            const seconds = Math.floor((elapsedTime % 60000) / 1000);
+            const centiseconds = Math.floor((elapsedTime % 1000) / 10);
+
+            const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`;
+            timerDisplay.textContent = formattedTime;
+        }
+
+        // Handle spacebar events for timer control
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !spacebarHeld) {
+                e.preventDefault(); // Prevent page scroll
+                spacebarHeld = true;
+                if (isTiming) {
+                    stopTimer();
+                    updateStatistics();
+                } else {
+                    timerDisplay.textContent = '00:00.00';
+                    elapsedTime = 0;
+                    startTimer();
+                }
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            if (e.code === 'Space') {
+                spacebarHeld = false;
+                if (!isTiming) {
+                    scrambleDisplay.textContent = generateScramble(cubeTypeSelector.value);
+                }
+            }
+        });
+
+        // Save a solve to history
+        function saveSolve() {
+            const newSolve = {
+                time: elapsedTime,
+                scramble: scrambleDisplay.textContent,
+                date: new Date().toLocaleString()
+            };
+            sessionHistory.unshift(newSolve);
+            saveHistory();
+            renderHistory();
+        }
+
+        // Save history to local storage
+        function saveHistory() {
+            localStorage.setItem('solveHistory', JSON.stringify(sessionHistory));
+        }
+
+        // Load history from local storage
+        function loadHistory() {
+            const storedHistory = localStorage.getItem('solveHistory');
+            if (storedHistory) {
+                sessionHistory = JSON.parse(storedHistory);
+            }
+            renderHistory();
+        }
+
+        // Render history table
+        function renderHistory() {
+            solveHistoryBody.innerHTML = '';
+            sessionHistory.forEach((solve, index) => {
+                const minutes = Math.floor(solve.time / 60000);
+                const seconds = Math.floor((solve.time % 60000) / 1000);
+                const centiseconds = Math.floor((solve.time % 1000) / 10);
+                const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`;
+
+                const row = document.createElement('tr');
+                row.classList.add('hover:bg-gray-700', 'transition', 'duration-200');
+                row.innerHTML = `
+                    <td data-label="#" class="py-2 px-4 border-b border-gray-600">${index + 1}</td>
+                    <td data-label="Time" class="py-2 px-4 border-b border-gray-600 font-bold text-teal-400">${formattedTime}</td>
+                    <td data-label="Scramble" class="py-2 px-4 border-b border-gray-600 font-mono text-xs break-words">${solve.scramble}</td>
+                    <td data-label="Date" class="py-2 px-4 border-b border-gray-600 text-sm">${solve.date}</td>
+                `;
+                solveHistoryBody.appendChild(row);
+            });
+
+            // Update current solve displays
+            if (sessionHistory.length > 0) {
+                const mostRecentSolve = sessionHistory[0];
+                const minutes = Math.floor(mostRecentSolve.time / 60000);
+                const seconds = Math.floor((mostRecentSolve.time % 60000) / 1000);
+                const centiseconds = Math.floor((mostRecentSolve.time % 1000) / 10);
+                currentSolveTimeDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(centiseconds).padStart(2, '0')}`;
+                currentSolveScrambleDisplay.textContent = mostRecentSolve.scramble;
+            } else {
+                currentSolveTimeDisplay.textContent = '--:--.--';
+                currentSolveScrambleDisplay.textContent = '-- scramble --';
+            }
+        }
+
+        // Update statistics (Ao5, Ao12)
+        function updateStatistics() {
+            const times = sessionHistory.map(solve => solve.time);
+
+            function calculateAverage(arr) {
+                if (arr.length === 0) return null;
+                const sorted = [...arr].sort((a, b) => a - b);
+                const timesToAverage = sorted.slice(1, sorted.length - 1);
+                const sum = timesToAverage.reduce((acc, curr) => acc + curr, 0);
+                return sum / timesToAverage.length;
+            }
+
+            if (times.length >= 5) {
+                const ao5 = calculateAverage(times.slice(0, 5));
+                const ao5Minutes = Math.floor(ao5 / 60000);
+                const ao5Seconds = Math.floor((ao5 % 60000) / 1000);
+                const ao5Centiseconds = Math.floor((ao5 % 1000) / 10);
+                ao5Display.textContent = `${String(ao5Minutes).padStart(2, '0')}:${String(ao5Seconds).padStart(2, '0')}.${String(ao5Centiseconds).padStart(2, '0')}`;
+            } else {
+                ao5Display.textContent = '--:--.--';
+            }
+
+            if (times.length >= 12) {
+                const ao12 = calculateAverage(times.slice(0, 12));
+                const ao12Minutes = Math.floor(ao12 / 60000);
+                const ao12Seconds = Math.floor((ao12 % 60000) / 1000);
+                const ao12Centiseconds = Math.floor((ao12 % 1000) / 10);
+                ao12Display.textContent = `${String(ao12Minutes).padStart(2, '0')}:${String(ao12Seconds).padStart(2, '0')}.${String(ao12Centiseconds).padStart(2, '0')}`;
+            } else {
+                ao12Display.textContent = '--:--.--';
+            }
+        }
+
+        // Event listeners
+        generateScrambleBtn.addEventListener('click', () => {
+            scrambleDisplay.textContent = generateScramble(cubeTypeSelector.value);
+        });
+
+        clearHistoryBtn.addEventListener('click', () => {
+            if (confirm("Are you sure you want to clear all solve history? This action cannot be undone.")) {
+                sessionHistory = [];
+                saveHistory();
+                renderHistory();
+                updateStatistics();
+                currentSolveTimeDisplay.textContent = '--:--.--';
+                currentSolveScrambleDisplay.textContent = '-- scramble --';
+            }
+        });
+
+        // Initial setup on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHistory();
+            scrambleDisplay.textContent = generateScramble(cubeTypeSelector.value);
+            updateStatistics();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUBIX.pro Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" sizes="64x64" href="favicon.png">
+</head>
+<body class="antialiased flex flex-col min-h-screen bg-gray-950 text-gray-200">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 shadow-lg py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="main.html" class="text-2xl font-bold text-teal-400 rounded-md p-2 hover:bg-gray-800 transition duration-300">
+                RUBIX.pro
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="main.html" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                <a href="cubes.html" class="text-gray-300 hover:text-white transition duration-300">Store</a>
+                <a href="timer.html" class="text-gray-300 hover:text-white transition duration-300">Timer</a>
+                <a href="techniques.html" class="text-gray-300 hover:text-white transition duration-300">Techniques</a>
+                <a href="about.html" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="pay.html" class="text-gray-300 hover:text-white transition duration-300">UPGRADE</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2 mt-2 rounded-lg shadow-inner mx-4">
+            <a href="main.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Home</a>
+            <a href="cubes.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Store</a>
+            <a href="timer.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Timer</a>
+            <a href="techniques.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Techniques</a>
+            <a href="about.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">About</a>
+            <a href="pay.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">UPGRADE</a>
+        </div>
+    </header>
+
+    <main class="flex-1 py-20">
+        <section class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-teal-400 text-center mb-12">Explore Our Cubes</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product Card 1 -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/33294155kyF_500x.jpg?v=1742362173" alt="Cube Product 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-white mb-2">GAN 16 Maglev</h2>
+                        <p class="text-gray-400 mb-4">The flagship cube from GAN, known for its superb feel and performance.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">Rs 6,799</span>
+                            <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/16_9588704b-ab21-4ac0-9cbe-cc3fad58360e_500x.png?v=1751541092" alt="Cube Product 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-white mb-2">MoYu WRM V10</h2>
+                        <p class="text-gray-400 mb-4">A top-tier cube with a flexible magnetic system and great stability.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">Rs 1,169</span>
+                            <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden transition-transform transform hover:scale-105">
+                    <img src="https://www.cubelelo.com/cdn/shop/files/1_eba03c2e-f1f9-457f-a7fe-0b81689a9f5a_500x.png?v=1727094465" alt="Cube Product 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-white mb-2">QiYi X-Man Tornado V3 M</h2>
+                        <p class="text-gray-400 mb-4">An excellent all-rounder with customizable tension and magnets.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-teal-400">Rs 4,299</span>
+                            <button class="bg-teal-600 text-white font-bold py-2 px-6 rounded-full hover:bg-teal-700 transition duration-300">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="mt-12 text-center bg-gray-800 rounded-lg p-8 shadow-xl">
+                <h2 class="text-3xl font-bold text-white mb-4">Find the perfect cube for you.</h2>
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    Whether you're a beginner or a seasoned professional, we have a wide selection of cubes to fit your needs. Contact us for assistance.
+                </p>
+                <a href="more_cubes.html" class="inline-block bg-teal-600 text-white hover:bg-teal-700 font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    View All Products
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-400 py-10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 RUBIX.pro. All rights reserved.</p>
+            <p class="mb-4">&copy; Special Credits Cubelelo.com .</p>
+            <div class="flex justify-center space-x-6">
+                <a href="privacy_policy.html" class="hover:text-white transition duration-300">Privacy Policy</a>
+            </div>
+            <div class="mt-6 text-sm">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="https://www.instagram.com/ved_pandey5854/" class="text-gray-400 hover:text-white mx-2">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white mx-2">
+                    <p class="mb-4">Gmail : vedpandey570@gmail.com</p>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

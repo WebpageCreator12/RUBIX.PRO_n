@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techniques - RUBIX.pro</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" sizes="64x64" href="favicon.png">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen bg-gray-950 text-gray-200">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 shadow-lg py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="main.html" class="text-2xl font-bold text-teal-400 rounded-md p-2 hover:bg-gray-800 transition duration-300">
+                RUBIX.pro
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="main.html" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                <a href="cubes.html" class="text-gray-300 hover:text-white transition duration-300">Store</a>
+                <a href="timer.html" class="text-gray-300 hover:text-white transition duration-300">Timer</a>
+                <a href="techniques.html" class="text-gray-300 hover:text-white transition duration-300">Techniques</a>
+                <a href="about.html" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="pay.html" class="text-gray-300 hover:text-white transition duration-300">UPGRADE</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2 mt-2 rounded-lg shadow-inner mx-4">
+            <a href="main.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Home</a>
+            <a href="cubes.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Store</a>
+            <a href="timer.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Timer</a>
+            <a href="techniques.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Techniques</a>
+            <a href="about.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">About</a>
+            <a href="pay.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">UPGRADE</a>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="flex-grow">
+        <section class="py-20 bg-gray-900">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-teal-400 mb-12">
+                    Master Cubing Techniques
+                </h1>
+
+                <!-- Beginner's Corner -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto mb-16">
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl flex flex-col items-center transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+                        <h2 class="text-3xl font-bold text-teal-400 mb-4">Beginner's Corner</h2>
+                        <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                            If you're new to the Rubik's Cube, start here! Our beginner method is a simple and intuitive way to learn the basics of solving the cube layer by layer. We break down each step with clear instructions and helpful diagrams to get you from a scrambled mess to a solved cube.
+                        </p>
+                        <a href="https://jperm.net/" class="inline-block bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition duration-300 transform hover:scale-105">
+                            Start with the Basics
+                        </a>
+                    </div>
+                    <!-- Advanced Techniques -->
+                    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl flex flex-col items-center transform transition duration-500 hover:scale-105 hover:shadow-2xl">
+                        <h2 class="text-3xl font-bold text-teal-400 mb-4">Advanced Techniques</h2>
+                        <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                            Ready to go faster? Explore advanced methods like the Fridrich (CFOP) method, a widely used speedcubing technique. We provide detailed breakdowns of F2L, OLL, and PLL algorithms to help you cut down your solve times and compete with the best.
+                        </p>
+                        <a href="timer.html" class="inline-block bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition duration-300 transform hover:scale-105">
+                            Level Up Your Skills
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="mt-12 text-center bg-gray-800 rounded-lg p-8 shadow-xl">
+                    <h2 class="text-3xl font-bold text-white mb-4">Practice Makes Perfect</h2>
+                    <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                        Once you've learned the techniques, head over to our timer to practice. The more you solve, the faster you'll get!
+                    </p>
+                    <a href="more_cubes.html" class="inline-block bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition duration-300 transform hover:scale-105">
+                        Practice with a Rubix's Cube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-400 py-10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 RUBIX.pro. All rights reserved.</p>
+            <p class="mb-4">Special Credits = Jperm.net . All rights reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="privacy_policy.html" class="hover:text-white transition duration-300">Privacy Policy</a>
+            </div>
+            <div class="mt-6 text-sm">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="https://www.instagram.com/ved_pandey5854/" class="text-gray-400 hover:text-white mx-2">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white mx-2">
+                    <p class="mb-4">Gmail : vedpandey570@gmail.com</p>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle functionality -->
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

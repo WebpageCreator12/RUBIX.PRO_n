@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Privacy Policy - RUBIX.pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" sizes="64x64" href="favicon.png">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-link.active {
+            background-color: #1a4d4d; /* Darker teal for active state */
+            color: #2dd4bf; /* Vibrant teal */
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen bg-gray-950 text-gray-200">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 shadow-lg py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="main.html" class="text-2xl font-bold text-teal-400 rounded-md p-2 hover:bg-gray-800 transition duration-300">
+                RUBIX.pro
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="main.html" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                <a href="cubes.html" class="text-gray-300 hover:text-white transition duration-300">Store</a>
+                <a href="timer.html" class="text-gray-300 hover:text-white transition duration-300">Timer</a>
+                <a href="techniques.html" class="text-gray-300 hover:text-white transition duration-300">Techniques</a>
+                <a href="about.html" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="pay.html" class="text-gray-300 hover:text-white transition duration-300">UPGRADE</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2 mt-2 rounded-lg shadow-inner mx-4">
+            <a href="main.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Home</a>
+            <a href="cubes.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Store</a>
+            <a href="timer.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Timer</a>
+            <a href="techniques.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">Techniques</a>
+            <a href="about.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">About</a>
+            <a href="pay.html" class="block py-2 px-4 text-gray-200 hover:bg-gray-700 rounded-md">UPGRADE</a>
+        </div>
+    </header>
+    
+    <!-- Main Content Section -->
+    <main class="flex-grow container mx-auto px-4 py-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-teal-400 text-center mb-8">Privacy Policy</h1>
+        <p class="text-center text-gray-400 mb-12">Last Updated: October 26, 2025</p>
+
+        <div class="md:grid md:grid-cols-4 md:gap-8">
+            <!-- Sticky Left Navigation -->
+            <div class="md:col-span-1 mb-8 md:mb-0 md:sticky md:top-8 self-start">
+                <nav id="policy-nav" class="p-4 rounded-lg shadow-lg bg-gray-800">
+                    <h2 class="text-xl font-bold text-white mb-4">Jump to Section</h2>
+                    <ul class="space-y-2">
+                        <li><a href="#introduction" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Introduction</a></li>
+                        <li><a href="#information-we-collect" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Information We Collect</a></li>
+                        <li><a href="#how-we-use-your-information" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">How We Use Your Information</a></li>
+                        <li><a href="#cookies-and-tracking" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Cookies and Tracking</a></li>
+                        <li><a href="#data-security" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Data Security</a></li>
+                        <li><a href="#third-party-links" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Third-Party Links</a></li>
+                        <li><a href="#your-rights" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Your Rights</a></li>
+                        <li><a href="#changes-to-this-policy" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Changes to This Policy</a></li>
+                        <li><a href="#contact-us" class="nav-link block p-2 rounded-md hover:bg-gray-700 transition duration-200">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Policy Content -->
+            <div class="md:col-span-3 prose prose-invert max-w-none">
+                <section id="introduction">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Introduction</h2>
+                    <p>
+                        Welcome to RUBIX.pro. We are committed to protecting your privacy and ensuring you have a positive experience on our website. This Privacy Policy outlines our practices regarding the collection, use, and disclosure of your information. By using our website, you agree to the terms of this policy.
+                    </p>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="information-we-collect">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Information We Collect</h2>
+                    <p>
+                        We collect information to provide and improve our services to you. This includes:
+                    </p>
+                    <ul class="list-disc list-inside">
+                        <li><strong>Personal Information:</strong> When you create an account, make a purchase, or contact us, we may collect information such as your name, email address, and payment details.</li>
+                        <li><strong>Usage Data:</strong> We automatically collect data about your interactions with our website, including pages visited, time spent, and technical information about your device and browser.</li>
+                        <li><strong>Solve History:</strong> Our timer feature saves your solve times and scramble history locally in your browser to provide you with personal statistics like your Average of 5 (Ao5) and Average of 12 (Ao12). This data is not stored on our servers.</li>
+                    </ul>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="how-we-use-your-information">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">How We Use Your Information</h2>
+                    <p>
+                        We use the information we collect to:
+                    </p>
+                    <ul class="list-disc list-inside">
+                        <li>Provide and maintain our website and services.</li>
+                        <li>Process your transactions and manage your orders.</li>
+                        <li>Communicate with you about your account or our services.</li>
+                        <li>Improve the functionality and user experience of our website.</li>
+                        <li>Analyze usage trends to better understand our audience.</li>
+                    </ul>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="cookies-and-tracking">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Cookies and Tracking</h2>
+                    <p>
+                        We use cookies and similar tracking technologies to enhance your experience. Cookies are small data files stored on your device that help us remember your preferences, such as your cookie consent choice. You can control cookie settings through your browser.
+                    </p>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="data-security">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Data Security</h2>
+                    <p>
+                        We implement appropriate security measures to protect your information from unauthorized access, alteration, disclosure, or destruction. However, please be aware that no method of transmission over the internet is 100% secure.
+                    </p>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="third-party-links">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Third-Party Links</h2>
+                    <p>
+                        Our website may contain links to third-party sites. We have no control over the content or privacy practices of these sites and are not responsible for them. We encourage you to review the privacy policies of any third-party sites you visit.
+                    </p>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="your-rights">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Your Rights</h2>
+                    <p>
+                        Depending on your location, you may have rights regarding your personal information, such as the right to access, correct, or delete your data. To exercise these rights, please contact us at the email address below.
+                    </p>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="changes-to-this-policy">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Changes to This Policy</h2>
+                    <p>
+                        We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last Updated" date.
+                    </p>
+                </section>
+
+                <hr class="my-8 border-gray-700">
+
+                <section id="contact-us">
+                    <h2 class="text-3xl font-bold text-teal-400 mb-4">Contact Us</h2>
+                    <p>
+                        If you have any questions about this Privacy Policy, please contact us:
+                    </p>
+                    <ul class="list-disc list-inside">
+                        <li>Email: vedpandey570@gmail.com</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-gray-700 text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-gray-600">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l-10 10h5v10h10v-10h5l-10-10z"/></svg>
+    </button>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-400 py-10 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">&copy; 2025 RUBIX.pro. All rights reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="privacy_policy.html" class="hover:text-white transition duration-300">Privacy Policy</a>
+            </div>
+            <div class="mt-6 text-sm">
+                <!-- Social Media Icons (placeholders) -->
+                <a href="https://www.instagram.com/ved_pandey5854/" class="text-gray-400 hover:text-white mx-2">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white mx-2">
+                    <p class="mb-4">Gmail : vedpandey570@gmail.com</p>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Sticky Navigation and Active Link Highlighting -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('#policy-nav a');
+            const backToTopButton = document.getElementById('back-to-top');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-50% 0px -50% 0px' });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'pointer-events-none');
+                } else {
+                    backToTopButton.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
